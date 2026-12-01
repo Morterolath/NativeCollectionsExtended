@@ -30,6 +30,10 @@ namespace ManagedCollectionsExtended
             m_Buffer.Release();
             m_Buffer = new ComputeBuffer(math.ceilpow2(size), stride, Type, Usage);
         }
+        public void Release()
+        {
+            m_Buffer.Release();
+        }
     }
     public class GraphicsBufferResizable
     {
@@ -55,6 +59,10 @@ namespace ManagedCollectionsExtended
             GraphicsBuffer.Target target = m_Buffer.target;
             m_Buffer.Release();
             m_Buffer = new GraphicsBuffer(target, math.ceilpow2(size), stride);
+        }
+        public void Release()
+        {
+            m_Buffer.Release();
         }
     }
 }
