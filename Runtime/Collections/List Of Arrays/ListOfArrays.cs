@@ -404,6 +404,24 @@ namespace NativeCollectionsExtended
         {
             dataBuffer = listOfArrays._arrayData;
         }
+        public static void GetArrayRaw_UsedSubarray<T>(ListOfArrays<T> listOfArrays, out NativeArray<T> dataBuffer)
+            where T : unmanaged
+        {
+            int length = GetUsedLengthOfRawArray_Internal(listOfArrays._arrayPointers);
+            dataBuffer = listOfArrays._arrayData.AsArray().GetSubArray(0, length);
+        }
+        public static void GetArrayRaw_UsedSubarray<T>(ListOfArrays<T>.Array listOfArrays, out NativeArray<T> dataBuffer)
+            where T : unmanaged
+        {
+            int length = GetUsedLengthOfRawArray_Internal(listOfArrays._arrayPointers);
+            dataBuffer = listOfArrays._arrayData.GetSubArray(0, length);
+        }
+        public static void GetArrayRaw_UsedSubarray<T>(ListOfArrays<T>.ReadOnly listOfArrays, out NativeArray<T> dataBuffer)
+            where T : unmanaged
+        {
+            int length = GetUsedLengthOfRawArray_Internal(listOfArrays._arrayPointers);
+            dataBuffer = listOfArrays._arrayData.GetSubArray(0, length);
+        }
         public static void GetDeferredArrayRaw<T>(ListOfArrays<T> listOfArrays, out NativeArray<T> dataBuffer)
             where T : unmanaged
         {
@@ -426,6 +444,41 @@ namespace NativeCollectionsExtended
         {
             CopyToSlicePtrsBuffer(listOfArrays._arrayPointers, slicePtrs);
             dataBuffer = listOfArrays._arrayData;
+        }
+        public static int GetUsedLengthOfRawArray<T>(ListOfArrays<T> listOfArrays)
+            where T : unmanaged
+        {
+            return GetUsedLengthOfRawArray_Internal(listOfArrays._arrayPointers);
+        }
+        public static int GetUsedLengthOfRawArray<T>(ListOfArrays<T>.Array listOfArrays)
+            where T : unmanaged
+        {
+            return GetUsedLengthOfRawArray_Internal(listOfArrays._arrayPointers);
+        }
+        public static int GetUsedLengthOfRawArray<T>(ListOfArrays<T>.ReadOnly listOfArrays)
+            where T : unmanaged
+        {
+            return GetUsedLengthOfRawArray_Internal(listOfArrays._arrayPointers);
+        }
+
+        static int GetUsedLengthOfRawArray_Internal<T>(NativeList<ListOfArrays<T>.ArrayPointer> arrayPointers)
+            where T : unmanaged
+        {
+            int arrayCnt = arrayPointers.Length;
+            if (arrayCnt == 0)
+                return 0;
+            ListOfArrays<T>.ArrayPointer ptr = arrayPointers[arrayCnt - 1];
+            return ptr.Start + ptr.Length;
+        }
+
+        static int GetUsedLengthOfRawArray_Internal<T>(NativeArray<ListOfArrays<T>.ArrayPointer> arrayPointers)
+            where T : unmanaged
+        {
+            int arrayCnt = arrayPointers.Length;
+            if (arrayCnt == 0)
+                return 0;
+            ListOfArrays<T>.ArrayPointer ptr = arrayPointers[arrayCnt - 1];
+            return ptr.Start + ptr.Length;
         }
 
         static void CopyToSlicePtrsBuffer<T>(NativeArray<ListOfArrays<T>.ArrayPointer> arrayPtrs, NativeArray<SlicePtr> slicePtrs)
